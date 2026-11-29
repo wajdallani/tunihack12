@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ThreatPulse AI · Intelligence workspace</title>
+<link rel="stylesheet" href="/styles.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<aside class="rail">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">◈</span><span>ThreatPulse <b>AI</b><small>Intelligence workspace</small></span></a>
+  <nav aria-label="Workspace">
+    <button data-page="inbox" aria-current="page">▤ <span>Threat inbox</span></button>
+    <button data-page="campaigns">◎ <span>Campaign candidates</span></button>
+    <button data-page="exposure">◇ <span>Cross-asset exposure</span></button>
+    <button data-page="sources">◴ <span>Collection sources</span></button>
+  </nav>
+  <div class="rail-foot"><i></i> Local demo workspace</div>
+</aside>
+<main>
+  <header class="top"><div><p class="eyebrow">THREAT INTELLIGENCE / ANALYST WORKSPACE</p><h1 id="title">Threat inbox</h1><p id="intro">Review public reports, extracted mentions, and credibility evidence.</p></div>
+    <div class="top-actions"><button class="primary" id="collect">↻ &nbsp; Collect now</button><span id="run-note" role="status"></span></div>
+  </header>
+  <div id="notice" role="alert" hidden></div>
+  <div class="metrics" id="metrics"></div>
+  <section id="inbox" class="page">
+    <div class="layout">
+      <div class="panel">
+        <div class="panel-head"><div><h2>Collected reports</h2><p id="matches"></p></div><input id="find" aria-label="Filter reports" placeholder="Search reports…"></div>
+        <div class="report-list" id="reports"></div>
+      </div>
+      <article class="panel detail" id="detail" aria-live="polite"></article>
+    </div>
+  </section>
+  <section id="campaigns" class="page" hidden>
+    <div class="panel"><div class="panel-head"><div><h2>Related incident coverage</h2><p>Shared articles, CVEs, or matching product mentions within three days. Review the linked reports to establish what happened.</p></div></div><div id="incident-results" class="section-body"></div></div>
+    <div class="panel space"><div class="panel-head"><div><h2>Candidate links</h2><p>Shared domain, category, and publication window across distinct sources. Known publisher and platform domains are excluded.</p></div></div><div id="campaign-results" class="section-body"></div></div>
+  </section>
+  <section id="exposure" class="page" hidden>
+    <div class="panel"><div class="panel-head"><div><h2>Assessment inputs</h2><p id="inventory-note"></p></div><button id="scenario">Load WordPress scenario</button></div>
+      <form id="rank-form" class="form-row">
+        <label>Trigger report<select id="trigger" required></select></label>
+        <label>Source asset<select id="asset" required></select></label>
+        <button type="submit" class="primary">Rank exposure</button>
+      </form>
+    </div>
+    <div class="panel space"><div class="panel-head"><div><h2>Relative exposure priority</h2><p>Index from 0 to 100. Product matches and shared dependencies warrant review. Installed versions require verification.</p></div></div><div id="ranking" class="section-body" aria-live="polite">Choose a report and an asset to calculate the ranking.</div></div>
+    <details class="panel space inventory"><summary>Asset inventory and documented dependencies</summary><div id="inventory" class="section-body"></div></details>
+  </section>
+  <section id="sources" class="page" hidden>
+    <div class="panel"><div class="panel-head"><div><h2>Public feed collection</h2><p>The inbox opens with a saved snapshot. Collection status updates here.</p></div></div><div id="source-results" class="section-body"></div><div id="source-inventory" class="section-body"></div></div>
+  </section>
+</main>
+</body>
+</html>

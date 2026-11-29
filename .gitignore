@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+runtime/
+best_dziribert*/
+real_training_runs/
+.env
+*.safetensors
+*.sqlite3*
+*.db
+*.db-*
+*.session*

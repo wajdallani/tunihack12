@@ -1,0 +1,13 @@
+{
+  "name": "Tunisian education demo inventory",
+  "provenance": "Fictional campus inventory and dependency records. The linked CERT-FR advisory is real.",
+  "scenario_report": "RSS_f4e304f9a1a1",
+  "scenario_asset": "campus-news",
+  "assets": [
+    {"id":"campus-news","name":"Campus news portal","sector":"Education","criticality":0.8,"technologies":["WordPress","PHP"],"dependencies":["campus-hosting"],"cves":[]},
+    {"id":"faculty-news","name":"Faculty news portal","sector":"Education","criticality":0.9,"technologies":["WordPress","PHP"],"dependencies":["campus-hosting"],"cves":[]},
+    {"id":"research-blog","name":"Research blog","sector":"Education","criticality":0.5,"technologies":["WordPress","PHP"],"dependencies":[],"cves":[]},
+    {"id":"admissions","name":"Admissions portal","sector":"Education","criticality":1,"technologies":["Django","PostgreSQL"],"dependencies":["campus-hosting"],"cves":[]},
+    {"id":"learning","name":"Learning platform","sector":"Education","criticality":1,"technologies":["Moodle","PHP"],"dependencies":[],"cves":[]}
+  ]
+}
